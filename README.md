@@ -21,3 +21,14 @@ Bug reports are a crucial part of development, they make the project more stable
 
 ## Contributing
 Contributing can be many things: a bug fix, a new plugin, translation. git commits are made in the layout of: category(target): what you did e.g. "made #### be #####"
+
+## Getting to a patched APK
+`rain` currently builds a JavaScript bundle (`dist/rain.js`), not a standalone APK by itself. The APK patching step is usually done by a host/patcher project (like Kettu/Revenge-style workflows) that injects this bundle into Discord.
+
+Typical pipeline:
+1. Build `rain` to produce `dist/rain.js`.
+2. Feed that bundle into your Android patcher/injector project.
+3. Build/sign the patched APK from that Android project.
+
+### CI status in this repo
+This repository now has a GitHub Actions workflow that runs lint + bundle build and uploads `dist/rain.js` as an artifact (`rain-bundle`). That artifact is what you can wire into the downstream patcher step/repo.
